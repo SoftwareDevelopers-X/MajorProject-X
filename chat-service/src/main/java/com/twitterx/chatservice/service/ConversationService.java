@@ -42,7 +42,6 @@ public class ConversationService {
     @Transactional
     public ConversationResponse createConversation(Long requesterId, CreateConversationRequest request) {
 
-        // de-dupe + ensure requester isn't accidentally listed twice
         Set<Long> otherParticipantIds = new LinkedHashSet<>(request.getParticipantIds());
         otherParticipantIds.remove(requesterId);
 
@@ -58,7 +57,6 @@ public class ConversationService {
             return findOrCreateDirectConversation(requesterId, otherUserId);
         }
 
-        // GROUP
         if (otherParticipantIds.size() < 2) {
             throw new InvalidConversationRequestException("GROUP conversations need at least 2 other participants");
         }
@@ -126,10 +124,7 @@ public class ConversationService {
                 .orElseThrow(() -> new ConversationNotFoundException(conversationId));
     }
 
-    /**
-     * Verifies the user is an active participant. Used both by REST endpoints
-     * and by the STOMP message handler before allowing a send/subscribe.
-     */
+
     @Transactional(readOnly = true)
     public void assertParticipant(Long conversationId, Long userId) {
         boolean active = participantRepository.existsByConversationIdAndUserIdAndLeftAtIsNull(conversationId, userId);
@@ -225,7 +220,6 @@ public class ConversationService {
         conversation = conversationRepository.save(conversation);
         ConversationResponse response = toResponse(conversation, requesterId);
 
-        // Broadcast to WS topic
         WsEvent event = WsEvent.builder()
                 .type(WsEventType.GROUP_UPDATE)
                 .conversationId(conversationId)
@@ -251,7 +245,7 @@ public class ConversationService {
         if (existing.isPresent()) {
             ConversationParticipant p = existing.get();
             if (p.isActive()) {
-                // Already in group
+
                 return;
             } else {
                 p.setLeftAt(null);
@@ -264,7 +258,6 @@ public class ConversationService {
 
         ConversationResponse response = toResponse(conversation, requesterId);
 
-        // Broadcast USER_JOINED and GROUP_UPDATE
         WsEvent joinedEvent = WsEvent.builder()
                 .type(WsEventType.USER_JOINED)
                 .conversationId(conversationId)
@@ -337,7 +330,6 @@ public class ConversationService {
 
         ConversationResponse response = toResponse(conversation, userId);
 
-        // Broadcast USER_LEFT and GROUP_UPDATE
         WsEvent leftEvent = WsEvent.builder()
                 .type(WsEventType.USER_LEFT)
                 .conversationId(conversationId)

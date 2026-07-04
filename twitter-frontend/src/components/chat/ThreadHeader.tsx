@@ -4,8 +4,7 @@ import { ArrowLeft, MoreVertical } from 'lucide-react';
 import { useChat } from '../../context/ChatContext';
 import { useAuthStore } from '../../store/authStore';
 import { getUserDisplay, useUserDisplay } from '../../hooks/userDisplay';
-import { formatLastSeen } from '../../hooks/formatTime';
-
+import { formatClockTime, formatDayDivider } from '../../hooks/formatTime';
 import Avatar from './Avatar';
 import GroupDetailsModal from './GroupDetailsModal';
 import './ThreadHeader.css';
@@ -43,7 +42,7 @@ const ThreadHeader: React.FC<ThreadHeaderProps> = ({ conversation, onBack }) => 
       if (status.online) {
         subtitle = 'Online';
       } else {
-        subtitle = formatLastSeen(status.lastSeen);
+        subtitle = `Last seen ${formatClockTime(status.lastSeen)}`;
       }
     } else {
       subtitle = `@${otherDisplay.username}`;
