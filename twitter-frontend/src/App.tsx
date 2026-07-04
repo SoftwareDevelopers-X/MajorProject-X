@@ -228,6 +228,7 @@ function App() {
         </BrowserRouter>
       </ChatProvider>
 
+      
       {/* Toast Notifications */}
       <Toaster 
         position="bottom-center"
