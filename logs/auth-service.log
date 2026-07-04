@@ -15,7 +15,7 @@
 [INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] --- resources:3.3.1:testResources (default-testResources) @ auth-service ---
-[INFO] skip non existing resourceDirectory /home/kadiyam-likith/Documents/projects/Twitter-X/auth-service/src/test/resources
+[INFO] skip non existing resourceDirectory /home/avnish/Desktop/Twitter-X/auth-service/src/test/resources
 [INFO] 
 [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ auth-service ---
 [INFO] Nothing to compile - all classes are up to date.
@@ -35,38 +35,38 @@
 
  :: Spring Boot ::                (v4.0.7)
 
-2026-06-24T19:18:39.215+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] c.t.auth.service.AuthServiceApplication  : Starting AuthServiceApplication using Java 25.0.3 with PID 164124 (/home/kadiyam-likith/Documents/projects/Twitter-X/auth-service/target/classes started by kadiyam-likith in /home/kadiyam-likith/Documents/projects/Twitter-X/auth-service)
-2026-06-24T19:18:39.220+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] c.t.auth.service.AuthServiceApplication  : No active profile set, falling back to 1 default profile: "default"
-2026-06-24T19:18:39.356+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-06-24T19:18:39.356+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-06-24T19:18:40.614+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
-2026-06-24T19:18:40.616+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-06-24T19:18:40.853+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 224 ms. Found 6 JPA repository interfaces.
-2026-06-24T19:18:40.910+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
-2026-06-24T19:18:40.911+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2026-06-24T19:18:40.935+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.AuditLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-06-24T19:18:40.935+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.DeviceSessionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-06-24T19:18:40.935+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.EmailVerificationTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-06-24T19:18:40.935+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.PasswordResetTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-06-24T19:18:40.936+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.RefreshTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-06-24T19:18:40.936+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-06-24T19:18:40.936+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 11 ms. Found 0 Redis repository interfaces.
-2026-06-24T19:18:41.375+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.s.cloud.context.scope.GenericScope     : BeanFactory id=c9f0d934-b463-338b-af21-b4f47d701f30
-2026-06-24T19:18:42.024+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8760 (http)
-2026-06-24T19:18:42.040+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-06-24T19:18:42.040+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
-2026-06-24T19:18:42.097+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2740 ms
-2026-06-24T19:18:42.317+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-06-24T19:18:42.368+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.19.Final
-2026-06-24T19:18:42.919+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-06-24T19:18:42.941+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-06-24T19:18:43.049+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5e59e525
-2026-06-24T19:18:43.051+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-06-24T19:18:43.105+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:postgresql://localhost:5433/auth-service]
+2026-07-03T16:35:25.677+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] c.t.auth.service.AuthServiceApplication  : Starting AuthServiceApplication using Java 21.0.11 with PID 17794 (/home/avnish/Desktop/Twitter-X/auth-service/target/classes started by avnish in /home/avnish/Desktop/Twitter-X/auth-service)
+2026-07-03T16:35:25.681+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] c.t.auth.service.AuthServiceApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-07-03T16:35:25.733+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-07-03T16:35:25.733+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-07-03T16:35:26.613+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-03T16:35:26.614+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-03T16:35:26.744+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 122 ms. Found 6 JPA repository interfaces.
+2026-07-03T16:35:26.768+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-03T16:35:26.769+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-07-03T16:35:26.786+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.AuditLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-03T16:35:26.786+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.DeviceSessionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-03T16:35:26.786+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.EmailVerificationTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-03T16:35:26.786+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.PasswordResetTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-03T16:35:26.786+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.RefreshTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-03T16:35:26.787+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.twitter.auth.service.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-03T16:35:26.787+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 0 Redis repository interfaces.
+2026-07-03T16:35:27.065+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.s.cloud.context.scope.GenericScope     : BeanFactory id=c9f0d934-b463-338b-af21-b4f47d701f30
+2026-07-03T16:35:27.827+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8760 (http)
+2026-07-03T16:35:27.843+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-03T16:35:27.843+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-07-03T16:35:27.881+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2147 ms
+2026-07-03T16:35:28.019+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-07-03T16:35:28.057+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.19.Final
+2026-07-03T16:35:28.410+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-03T16:35:28.437+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-03T16:35:28.760+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7b273eae
+2026-07-03T16:35:28.762+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-03T16:35:28.822+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/auth-service]
 	Database driver: PostgreSQL JDBC Driver
 	Database dialect: PostgreSQLDialect
-	Database version: 17.10
+	Database version: 16.14
 	Default catalog/schema: auth-service/public
 	Autocommit mode: undefined/unknown
 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
@@ -74,54 +74,57 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-06-24T19:18:44.215+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-06-24T19:18:44.274+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-06-24T19:18:44.356+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-06-24T19:18:45.048+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
-2026-06-24T19:18:45.050+05:30  WARN 164124 --- [AUTH-SERVICE] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
-2026-06-24T19:18:45.659+05:30  WARN 164124 --- [AUTH-SERVICE] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-06-24T19:18:46.493+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
-2026-06-24T19:18:46.528+05:30  WARN 164124 --- [AUTH-SERVICE] [  restartedMain] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
-2026-06-24T19:18:46.561+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
-2026-06-24T19:18:46.573+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
-2026-06-24T19:18:46.575+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-06-24T19:18:46.580+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
-2026-06-24T19:18:46.580+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
-2026-06-24T19:18:46.580+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
-2026-06-24T19:18:46.580+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Application is null : false
-2026-06-24T19:18:46.580+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
-2026-06-24T19:18:46.580+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
-2026-06-24T19:18:46.581+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
-2026-06-24T19:18:46.902+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : The response status is 200
-2026-06-24T19:18:46.905+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
-2026-06-24T19:18:46.908+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
-2026-06-24T19:18:46.910+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1782308926909 with initial instances count: 1
-2026-06-24T19:18:46.917+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application AUTH-SERVICE with eureka with status UP
-2026-06-24T19:18:46.918+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1782308926918, current=UP, previous=STARTING]
-2026-06-24T19:18:46.919+05:30  INFO 164124 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760: registering service...
-2026-06-24T19:18:46.933+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8760 (http) with context path '/'
-2026-06-24T19:18:46.935+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8760
-2026-06-24T19:18:46.956+05:30  INFO 164124 --- [AUTH-SERVICE] [  restartedMain] c.t.auth.service.AuthServiceApplication  : Started AuthServiceApplication in 8.335 seconds (process running for 9.302)
-2026-06-24T19:18:46.967+05:30  INFO 164124 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760 - registration status: 204
-2026-06-24T19:20:23.461+05:30  INFO 164124 --- [AUTH-SERVICE] [nio-8760-exec-4] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-06-24T19:20:23.461+05:30  INFO 164124 --- [AUTH-SERVICE] [nio-8760-exec-4] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-06-24T19:20:23.462+05:30  INFO 164124 --- [AUTH-SERVICE] [nio-8760-exec-4] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2026-06-24T19:23:46.582+05:30  INFO 164124 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-06-24T19:28:46.587+05:30  INFO 164124 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-06-24T19:29:52.813+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application AUTH-SERVICE with eureka with status DOWN
-2026-06-24T19:29:52.813+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1782309592813, current=DOWN, previous=UP]
-2026-06-24T19:29:52.816+05:30  INFO 164124 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760: registering service...
-2026-06-24T19:29:52.819+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-06-24T19:29:52.823+05:30  INFO 164124 --- [AUTH-SERVICE] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-06-24T19:29:52.831+05:30  INFO 164124 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760 - registration status: 204
-2026-06-24T19:29:52.877+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-06-24T19:29:52.881+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-06-24T19:29:52.882+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-06-24T19:29:52.882+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
-2026-06-24T19:29:55.883+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
-2026-06-24T19:29:55.888+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/} exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
+2026-07-03T16:35:29.802+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-03T16:35:29.874+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jdbc.warn              : HHH000247: ErrorCode: 0, SQLState: 00000
+2026-07-03T16:35:29.874+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jdbc.warn              : constraint "ukg0guo4k8krgpwuagos61oc06j" of relation "password_reset_token" does not exist, skipping
+2026-07-03T16:35:29.878+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jdbc.warn              : HHH000247: ErrorCode: 0, SQLState: 00000
+2026-07-03T16:35:29.878+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jdbc.warn              : constraint "ukc5usa8rk0kgrcg40xn6pcq9w4" of relation "password_reset_token" does not exist, skipping
+2026-07-03T16:35:29.881+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jdbc.warn              : HHH000247: ErrorCode: 0, SQLState: 00000
+2026-07-03T16:35:29.882+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jdbc.warn              : constraint "ukr4k4edos30bx9neoq81mdvwph" of relation "refresh_token" does not exist, skipping
+2026-07-03T16:35:29.885+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jdbc.warn              : HHH000247: ErrorCode: 0, SQLState: 00000
+2026-07-03T16:35:29.885+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] org.hibernate.orm.jdbc.warn              : constraint "uk6dotkott2kjsp8vw4d0m25fb7" of relation "users" does not exist, skipping
+2026-07-03T16:35:29.905+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-03T16:35:29.980+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-03T16:35:30.739+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-07-03T16:35:30.740+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-07-03T16:35:31.494+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-03T16:35:32.351+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-07-03T16:35:32.405+05:30  WARN 17794 --- [AUTH-SERVICE] [  restartedMain] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-03T16:35:32.450+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-07-03T16:35:32.472+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-07-03T16:35:32.475+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-03T16:35:32.482+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-03T16:35:32.482+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-03T16:35:32.482+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-03T16:35:32.482+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-03T16:35:32.482+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-03T16:35:32.482+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-07-03T16:35:32.482+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-03T16:35:32.822+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-03T16:35:32.824+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-07-03T16:35:32.825+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-07-03T16:35:32.827+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1783076732826 with initial instances count: 1
+2026-07-03T16:35:32.832+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application AUTH-SERVICE with eureka with status UP
+2026-07-03T16:35:32.833+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1783076732833, current=UP, previous=STARTING]
+2026-07-03T16:35:32.834+05:30  INFO 17794 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760: registering service...
+2026-07-03T16:35:32.845+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8760 (http) with context path '/'
+2026-07-03T16:35:32.846+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8760
+2026-07-03T16:35:32.871+05:30  INFO 17794 --- [AUTH-SERVICE] [  restartedMain] c.t.auth.service.AuthServiceApplication  : Started AuthServiceApplication in 7.781 seconds (process running for 8.433)
+2026-07-03T16:35:32.872+05:30  INFO 17794 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760 - registration status: 204
+2026-07-03T16:36:36.054+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application AUTH-SERVICE with eureka with status DOWN
+2026-07-03T16:36:36.055+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1783076796055, current=DOWN, previous=UP]
+2026-07-03T16:36:36.055+05:30  INFO 17794 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760: registering service...
+2026-07-03T16:36:36.064+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-03T16:36:36.070+05:30  INFO 17794 --- [AUTH-SERVICE] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-07-03T16:36:36.073+05:30  INFO 17794 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760 - registration status: 204
+2026-07-03T16:36:36.131+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-03T16:36:36.142+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-07-03T16:36:36.156+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-07-03T16:36:36.158+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-07-03T16:36:39.159+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-07-03T16:36:39.166+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/} exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
 
-org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
+org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.createResourceAccessException(DefaultRestClient.java:779) ~[spring-web-7.0.8.jar:7.0.8]
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:624) ~[spring-web-7.0.8.jar:7.0.8]
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572) ~[spring-web-7.0.8.jar:7.0.8]
@@ -140,8 +143,8 @@ org.springframework.web.client.ResourceAccessException: I/O error on DELETE requ
 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar:2.0.6]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:453) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:411) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:237) ~[spring-beans-7.0.8.jar:7.0.8]
@@ -162,14 +165,14 @@ org.springframework.web.client.ResourceAccessException: I/O error on DELETE requ
 	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:147) ~[spring-boot-4.0.7.jar:4.0.7]
 	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
 	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:116) ~[spring-boot-4.0.7.jar:4.0.7]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
 Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 failed: Connection refused
 	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
-	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:543) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:594) ~[na:na]
-	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[na:na]
-	at java.base/java.net.Socket.connect(Socket.java:659) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
 	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:226) ~[httpclient5-5.5.2.jar:5.5.2]
 	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:497) ~[httpclient5-5.5.2.jar:5.5.2]
 	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164) ~[httpclient5-5.5.2.jar:5.5.2]
@@ -201,10 +204,10 @@ Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http:
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:614) ~[spring-web-7.0.8.jar:7.0.8]
 	... 39 common frames omitted
 
-2026-06-24T19:29:55.892+05:30  WARN 164124 --- [AUTH-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
-2026-06-24T19:29:55.897+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
+2026-07-03T16:36:39.173+05:30  WARN 17794 --- [AUTH-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
+2026-07-03T16:36:39.181+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
 
-org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
+org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.createResourceAccessException(DefaultRestClient.java:779) ~[spring-web-7.0.8.jar:7.0.8]
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:624) ~[spring-web-7.0.8.jar:7.0.8]
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572) ~[spring-web-7.0.8.jar:7.0.8]
@@ -224,8 +227,8 @@ org.springframework.web.client.ResourceAccessException: I/O error on DELETE requ
 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar:2.0.6]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:453) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:411) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:237) ~[spring-beans-7.0.8.jar:7.0.8]
@@ -246,14 +249,14 @@ org.springframework.web.client.ResourceAccessException: I/O error on DELETE requ
 	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:147) ~[spring-boot-4.0.7.jar:4.0.7]
 	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
 	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:116) ~[spring-boot-4.0.7.jar:4.0.7]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
 Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 failed: Connection refused
 	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
-	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:543) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:594) ~[na:na]
-	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[na:na]
-	at java.base/java.net.Socket.connect(Socket.java:659) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
 	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:226) ~[httpclient5-5.5.2.jar:5.5.2]
 	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:497) ~[httpclient5-5.5.2.jar:5.5.2]
 	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164) ~[httpclient5-5.5.2.jar:5.5.2]
@@ -285,8 +288,8 @@ Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http:
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:614) ~[spring-web-7.0.8.jar:7.0.8]
 	... 40 common frames omitted
 
-2026-06-24T19:29:55.899+05:30  WARN 164124 --- [AUTH-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
-2026-06-24T19:29:55.899+05:30 ERROR 164124 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.2.198:AUTH-SERVICE:8760 - de-registration failedCannot execute request on any known server
+2026-07-03T16:36:39.183+05:30  WARN 17794 --- [AUTH-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760": Connect to http://localhost:8761 failed: Connection refused
+2026-07-03T16:36:39.184+05:30 ERROR 17794 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/10.10.5.235:AUTH-SERVICE:8760 - de-registration failedCannot execute request on any known server
 
 com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
 	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112) ~[eureka-client-2.0.6.jar:2.0.6]
@@ -296,8 +299,8 @@ com.netflix.discovery.shared.transport.TransportException: Cannot execute reques
 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar:2.0.6]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:453) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:411) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:237) ~[spring-beans-7.0.8.jar:7.0.8]
@@ -318,6 +321,6 @@ com.netflix.discovery.shared.transport.TransportException: Cannot execute reques
 	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:147) ~[spring-boot-4.0.7.jar:4.0.7]
 	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
 	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:116) ~[spring-boot-4.0.7.jar:4.0.7]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
 
-2026-06-24T19:29:55.900+05:30  INFO 164124 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
+2026-07-03T16:36:39.185+05:30  INFO 17794 --- [AUTH-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient

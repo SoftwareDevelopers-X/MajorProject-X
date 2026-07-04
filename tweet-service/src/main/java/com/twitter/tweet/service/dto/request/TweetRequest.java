@@ -9,4 +9,5 @@ public class TweetRequest {
     private String content;
     private List<MediaRequest> mediaUrls;
     private List<String> hashtags;
+    private PollRequest pollRequest;
 }

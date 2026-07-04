@@ -15,7 +15,7 @@
 [INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] --- resources:3.3.1:testResources (default-testResources) @ media.service ---
-[INFO] skip non existing resourceDirectory /home/kadiyam-likith/Documents/projects/Twitter-X/media-service/src/test/resources
+[INFO] skip non existing resourceDirectory /home/avnish/Desktop/Twitter-X/media-service/src/test/resources
 [INFO] 
 [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ media.service ---
 [INFO] Nothing to compile - all classes are up to date.
@@ -35,28 +35,28 @@
 
  :: Spring Boot ::                (v4.0.7)
 
-2026-06-24T19:18:39.161+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.twitter.media.service.Application    : Starting Application using Java 25.0.3 with PID 164135 (/home/kadiyam-likith/Documents/projects/Twitter-X/media-service/target/classes started by kadiyam-likith in /home/kadiyam-likith/Documents/projects/Twitter-X/media-service)
-2026-06-24T19:18:39.165+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.twitter.media.service.Application    : No active profile set, falling back to 1 default profile: "default"
-2026-06-24T19:18:39.312+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-06-24T19:18:39.312+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-06-24T19:18:40.379+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-06-24T19:18:40.598+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 205 ms. Found 1 JPA repository interface.
-2026-06-24T19:18:41.054+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4fd81b1a-0f06-3a87-be83-fc2ab56bc04a
-2026-06-24T19:18:41.613+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
-2026-06-24T19:18:41.624+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-06-24T19:18:41.625+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
-2026-06-24T19:18:41.652+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2339 ms
-2026-06-24T19:18:41.874+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-06-24T19:18:41.928+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.19.Final
-2026-06-24T19:18:42.411+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-06-24T19:18:42.441+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-06-24T19:18:42.629+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@59455006
-2026-06-24T19:18:42.631+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-06-24T19:18:42.711+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:postgresql://localhost:5433/media-service]
+2026-07-03T16:35:25.220+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.twitter.media.service.Application    : Starting Application using Java 21.0.11 with PID 17772 (/home/avnish/Desktop/Twitter-X/media-service/target/classes started by avnish in /home/avnish/Desktop/Twitter-X/media-service)
+2026-07-03T16:35:25.232+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.twitter.media.service.Application    : No active profile set, falling back to 1 default profile: "default"
+2026-07-03T16:35:25.288+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-07-03T16:35:25.288+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-07-03T16:35:26.176+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-03T16:35:26.303+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 116 ms. Found 1 JPA repository interface.
+2026-07-03T16:35:26.555+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4fd81b1a-0f06-3a87-be83-fc2ab56bc04a
+2026-07-03T16:35:27.006+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+2026-07-03T16:35:27.022+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-03T16:35:27.022+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-07-03T16:35:27.067+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1778 ms
+2026-07-03T16:35:27.317+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-07-03T16:35:27.447+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.19.Final
+2026-07-03T16:35:27.947+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-03T16:35:27.978+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-03T16:35:28.273+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2209043a
+2026-07-03T16:35:28.274+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-03T16:35:28.341+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/media-service]
 	Database driver: PostgreSQL JDBC Driver
 	Database dialect: PostgreSQLDialect
-	Database version: 17.10
+	Database version: 16.14
 	Default catalog/schema: media-service/public
 	Autocommit mode: undefined/unknown
 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
@@ -64,49 +64,47 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-06-24T19:18:43.608+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-06-24T19:18:43.661+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-06-24T19:18:43.876+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-06-24T19:18:43.980+05:30  WARN 164135 --- [MEDIA-SERVICE] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-06-24T19:18:44.500+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
-2026-06-24T19:18:44.549+05:30  WARN 164135 --- [MEDIA-SERVICE] [  restartedMain] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
-2026-06-24T19:18:44.600+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
-2026-06-24T19:18:44.626+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
-2026-06-24T19:18:44.629+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-06-24T19:18:44.639+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
-2026-06-24T19:18:44.639+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
-2026-06-24T19:18:44.639+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
-2026-06-24T19:18:44.639+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Application is null : false
-2026-06-24T19:18:44.639+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
-2026-06-24T19:18:44.639+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
-2026-06-24T19:18:44.639+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
-2026-06-24T19:18:44.961+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : The response status is 200
-2026-06-24T19:18:44.964+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
-2026-06-24T19:18:44.967+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
-2026-06-24T19:18:44.969+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1782308924968 with initial instances count: 1
-2026-06-24T19:18:44.975+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application MEDIA-SERVICE with eureka with status UP
-2026-06-24T19:18:44.976+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1782308924976, current=UP, previous=STARTING]
-2026-06-24T19:18:44.977+05:30  INFO 164135 --- [MEDIA-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082: registering service...
-2026-06-24T19:18:44.992+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
-2026-06-24T19:18:44.993+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
-2026-06-24T19:18:45.012+05:30  INFO 164135 --- [MEDIA-SERVICE] [  restartedMain] com.twitter.media.service.Application    : Started Application in 6.382 seconds (process running for 7.308)
-2026-06-24T19:18:45.024+05:30  INFO 164135 --- [MEDIA-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082 - registration status: 204
-2026-06-24T19:23:44.641+05:30  INFO 164135 --- [MEDIA-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-06-24T19:28:44.642+05:30  INFO 164135 --- [MEDIA-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-06-24T19:29:52.810+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application MEDIA-SERVICE with eureka with status DOWN
-2026-06-24T19:29:52.810+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1782309592810, current=DOWN, previous=UP]
-2026-06-24T19:29:52.810+05:30  INFO 164135 --- [MEDIA-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082: registering service...
-2026-06-24T19:29:52.821+05:30  INFO 164135 --- [MEDIA-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082 - registration status: 204
-2026-06-24T19:29:52.823+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-06-24T19:29:52.829+05:30  INFO 164135 --- [MEDIA-SERVICE] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-06-24T19:29:52.852+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-06-24T19:29:52.856+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-06-24T19:29:52.859+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-06-24T19:29:52.860+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
-2026-06-24T19:29:55.861+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
-2026-06-24T19:29:55.864+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/} exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
+2026-07-03T16:35:29.294+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-03T16:35:29.347+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-03T16:35:29.611+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-03T16:35:29.721+05:30  WARN 17772 --- [MEDIA-SERVICE] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-03T16:35:30.212+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-07-03T16:35:30.245+05:30  WARN 17772 --- [MEDIA-SERVICE] [  restartedMain] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-03T16:35:30.287+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-07-03T16:35:30.307+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-07-03T16:35:30.310+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-03T16:35:30.317+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-03T16:35:30.317+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-03T16:35:30.317+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-03T16:35:30.317+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-03T16:35:30.317+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-03T16:35:30.317+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-07-03T16:35:30.317+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-03T16:35:30.664+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-03T16:35:30.666+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-07-03T16:35:30.668+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-07-03T16:35:30.670+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1783076730669 with initial instances count: 1
+2026-07-03T16:35:30.674+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application MEDIA-SERVICE with eureka with status UP
+2026-07-03T16:35:30.674+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1783076730674, current=UP, previous=STARTING]
+2026-07-03T16:35:30.676+05:30  INFO 17772 --- [MEDIA-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082: registering service...
+2026-07-03T16:35:30.689+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+2026-07-03T16:35:30.691+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
+2026-07-03T16:35:30.706+05:30  INFO 17772 --- [MEDIA-SERVICE] [  restartedMain] com.twitter.media.service.Application    : Started Application in 5.908 seconds (process running for 6.614)
+2026-07-03T16:35:30.728+05:30  INFO 17772 --- [MEDIA-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082 - registration status: 204
+2026-07-03T16:36:36.055+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application MEDIA-SERVICE with eureka with status DOWN
+2026-07-03T16:36:36.056+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1783076796056, current=DOWN, previous=UP]
+2026-07-03T16:36:36.057+05:30  INFO 17772 --- [MEDIA-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082: registering service...
+2026-07-03T16:36:36.065+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-03T16:36:36.072+05:30  INFO 17772 --- [MEDIA-SERVICE] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-07-03T16:36:36.073+05:30  INFO 17772 --- [MEDIA-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082 - registration status: 204
+2026-07-03T16:36:36.086+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-03T16:36:36.096+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-07-03T16:36:36.109+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-07-03T16:36:36.111+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-07-03T16:36:39.112+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-07-03T16:36:39.118+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/} exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
 
-org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
+org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.createResourceAccessException(DefaultRestClient.java:779) ~[spring-web-7.0.8.jar:7.0.8]
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:624) ~[spring-web-7.0.8.jar:7.0.8]
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572) ~[spring-web-7.0.8.jar:7.0.8]
@@ -125,8 +123,8 @@ org.springframework.web.client.ResourceAccessException: I/O error on DELETE requ
 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar:2.0.6]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:453) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:411) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:237) ~[spring-beans-7.0.8.jar:7.0.8]
@@ -147,14 +145,14 @@ org.springframework.web.client.ResourceAccessException: I/O error on DELETE requ
 	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:147) ~[spring-boot-4.0.7.jar:4.0.7]
 	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
 	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:116) ~[spring-boot-4.0.7.jar:4.0.7]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
 Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 failed: Connection refused
 	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
-	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:543) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:594) ~[na:na]
-	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[na:na]
-	at java.base/java.net.Socket.connect(Socket.java:659) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
 	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:226) ~[httpclient5-5.5.2.jar:5.5.2]
 	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:497) ~[httpclient5-5.5.2.jar:5.5.2]
 	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164) ~[httpclient5-5.5.2.jar:5.5.2]
@@ -186,10 +184,10 @@ Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http:
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:614) ~[spring-web-7.0.8.jar:7.0.8]
 	... 39 common frames omitted
 
-2026-06-24T19:29:55.867+05:30  WARN 164135 --- [MEDIA-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
-2026-06-24T19:29:55.870+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
+2026-07-03T16:36:39.125+05:30  WARN 17772 --- [MEDIA-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
+2026-07-03T16:36:39.130+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
 
-org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
+org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.createResourceAccessException(DefaultRestClient.java:779) ~[spring-web-7.0.8.jar:7.0.8]
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:624) ~[spring-web-7.0.8.jar:7.0.8]
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572) ~[spring-web-7.0.8.jar:7.0.8]
@@ -209,8 +207,8 @@ org.springframework.web.client.ResourceAccessException: I/O error on DELETE requ
 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar:2.0.6]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:453) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:411) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:237) ~[spring-beans-7.0.8.jar:7.0.8]
@@ -231,14 +229,14 @@ org.springframework.web.client.ResourceAccessException: I/O error on DELETE requ
 	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:147) ~[spring-boot-4.0.7.jar:4.0.7]
 	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
 	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:116) ~[spring-boot-4.0.7.jar:4.0.7]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
 Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 failed: Connection refused
 	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
-	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:543) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:594) ~[na:na]
-	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[na:na]
-	at java.base/java.net.Socket.connect(Socket.java:659) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
 	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:226) ~[httpclient5-5.5.2.jar:5.5.2]
 	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:497) ~[httpclient5-5.5.2.jar:5.5.2]
 	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164) ~[httpclient5-5.5.2.jar:5.5.2]
@@ -270,8 +268,8 @@ Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http:
 	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:614) ~[spring-web-7.0.8.jar:7.0.8]
 	... 40 common frames omitted
 
-2026-06-24T19:29:55.870+05:30  WARN 164135 --- [MEDIA-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
-2026-06-24T19:29:55.871+05:30 ERROR 164135 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.2.198:MEDIA-SERVICE:8082 - de-registration failedCannot execute request on any known server
+2026-07-03T16:36:39.132+05:30  WARN 17772 --- [MEDIA-SERVICE] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082": Connect to http://localhost:8761 failed: Connection refused
+2026-07-03T16:36:39.132+05:30 ERROR 17772 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEDIA-SERVICE/10.10.5.235:MEDIA-SERVICE:8082 - de-registration failedCannot execute request on any known server
 
 com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
 	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112) ~[eureka-client-2.0.6.jar:2.0.6]
@@ -281,8 +279,8 @@ com.netflix.discovery.shared.transport.TransportException: Cannot execute reques
 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar:2.0.6]
 	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar:2.0.6]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:453) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:411) ~[spring-beans-7.0.8.jar:7.0.8]
 	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:237) ~[spring-beans-7.0.8.jar:7.0.8]
@@ -303,6 +301,6 @@ com.netflix.discovery.shared.transport.TransportException: Cannot execute reques
 	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:147) ~[spring-boot-4.0.7.jar:4.0.7]
 	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
 	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:116) ~[spring-boot-4.0.7.jar:4.0.7]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
 
-2026-06-24T19:29:55.871+05:30  INFO 164135 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
+2026-07-03T16:36:39.133+05:30  INFO 17772 --- [MEDIA-SERVICE] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient

@@ -2,12 +2,12 @@ package com.twitter.auth.service.controller;
 
 import com.twitter.auth.service.Model.User;
 import com.twitter.auth.service.dto.UserResponse;
+import com.twitter.auth.service.repository.UserRepository;
 import com.twitter.auth.service.service.AdminService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/internal")
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class InternalUserController {
 
     private final AdminService adminService;
-    private final com.twitter.auth.service.repository.UserRepository userRepository;
+    private final UserRepository userRepository;
 
     @GetMapping("/users/{id}")
     public UserResponse getUserById(@PathVariable Long id) {
@@ -30,7 +30,7 @@ public class InternalUserController {
     }
 
     @GetMapping("/users/search")
-    public java.util.List<UserResponse> searchUsers(@org.springframework.web.bind.annotation.RequestParam String query) {
+    public List<UserResponse> searchUsers(@RequestParam String query) {
         String cleanQuery;
         if (query.startsWith("@")) {
             cleanQuery = query.substring(1);

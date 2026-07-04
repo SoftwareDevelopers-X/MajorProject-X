@@ -14,10 +14,7 @@ import com.twitter.tweet.service.events.producer.TweetProducer;
 import com.twitter.tweet.service.exceptions.customExceptions.TweetNotFoundException;
 import com.twitter.tweet.service.exceptions.customExceptions.UnauthorizedTweetAccessException;
 import com.twitter.tweet.service.mapper.TweetResponseMapper;
-import com.twitter.tweet.service.model.Hashtag;
-import com.twitter.tweet.service.model.Tweet;
-import com.twitter.tweet.service.model.TweetHashtag;
-import com.twitter.tweet.service.model.TweetMedia;
+import com.twitter.tweet.service.model.*;
 import com.twitter.tweet.service.repository.HashtagRepository;
 import com.twitter.tweet.service.repository.TweetHashtagRepository;
 import com.twitter.tweet.service.repository.TweetMediaRepository;
@@ -34,7 +31,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -52,6 +48,7 @@ public class TweetServiceImpl implements TweetService {
     private final TweetProducer tweetProducer;
     private final TweetSearchRepository tweetSearchRepository;
     private final AuthServiceClient authServiceClient;
+    private final PollServiceImpl pollService;
 
 
     @Override
@@ -115,6 +112,11 @@ public class TweetServiceImpl implements TweetService {
             eventMediaUrls = request.getMediaUrls().stream()
                     .map(MediaRequest::getMediaUrl)
                     .toList();
+        }
+
+        if(request.getPollRequest() != null) {
+            Poll poll = pollService.createPoll(request.getPollRequest());
+            tweet.setPoll(poll);
         }
 
         TweetCreatedEvent event = this.getTweetCreatedEvent(savedTweet, request,username,eventMediaUrls);

@@ -49,4 +49,9 @@ public class Tweet {
     @Builder.Default
     @OneToMany(mappedBy = "tweet", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TweetHashtag> tweetHashtags = new ArrayList<>();
+
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "poll_id")
+    @Builder.Default
+    private Poll poll = null;
 }
