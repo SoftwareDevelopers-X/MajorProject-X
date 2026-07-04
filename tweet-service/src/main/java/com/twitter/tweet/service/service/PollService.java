@@ -11,7 +11,7 @@ public interface PollService {
 
     Poll createPoll(PollRequest pollRequest);
 
-    PollOption findWinner(Long pollId);
+//    PollOption findWinner(Long pollId);
 
     PollOption getPollOptionByIdAndPollId(PollOptionRequest pollOptionRequest);
 

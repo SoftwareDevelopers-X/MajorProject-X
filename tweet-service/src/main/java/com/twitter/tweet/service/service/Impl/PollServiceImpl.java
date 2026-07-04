@@ -10,11 +10,15 @@ import com.twitter.tweet.service.repository.PollRepository;
 import com.twitter.tweet.service.service.PollService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.TaskScheduler;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -23,6 +27,7 @@ import java.util.List;
 public class PollServiceImpl implements PollService {
     private final PollRepository pollRepository;
     private final PollOptionRepository pollOptionRepository;
+    @Autowired private ScheduledServiceImpl scheduledService;
 
     @Override
     public Poll getPoll(Long pollId) {
@@ -61,29 +66,31 @@ public class PollServiceImpl implements PollService {
 
         log.info("poll with id {} options are added", poll.getId());
 
+        scheduledService.scheduleMethod(poll.getExpiresAt(), poll.getId());
+
         return poll;
     }
 
-    @Override
-    public PollOption findWinner(Long pollId) {
-        Poll poll = pollRepository.findById(pollId).orElseThrow(() -> new TweetNotFoundException("Invalid poll."));
-
-        List<PollOption> pollOptionList = pollOptionRepository.findByPoll_Id(pollId);
-
-        PollOption winnerOption = null;
-        double winnerOptionScore = 0.0;
-
-        for(PollOption pollOption : pollOptionList) {
-            double optionScore = (100.0 * pollOption.getVoteCount()) / poll.getVoteCount();
-
-            if(optionScore > winnerOptionScore) {
-                winnerOptionScore = optionScore;
-                winnerOption = pollOption;
-            }
-        }
-
-        return winnerOption;
-    }
+//    @Override
+//    public PollOption findWinner(Long pollId) {
+//        Poll poll = pollRepository.findById(pollId).orElseThrow(() -> new TweetNotFoundException("Invalid poll."));
+//
+//        List<PollOption> pollOptionList = pollOptionRepository.findByPoll_Id(pollId);
+//
+//        PollOption winnerOption = null;
+//        double winnerOptionScore = 0.0;
+//
+//        for(PollOption pollOption : pollOptionList) {
+//            double optionScore = (100.0 * pollOption.getVoteCount()) / poll.getVoteCount();
+//
+//            if(optionScore > winnerOptionScore) {
+//                winnerOptionScore = optionScore;
+//                winnerOption = pollOption;
+//            }
+//        }
+//
+//        return winnerOption;
+//    }
 
     @Override
     public PollOption getPollOptionByIdAndPollId(PollOptionRequest pollOptionRequest) {

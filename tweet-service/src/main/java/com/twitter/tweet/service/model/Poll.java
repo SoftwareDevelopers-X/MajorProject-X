@@ -34,6 +34,11 @@ public class Poll {
     @Column(name = "vote_count")
     private Long voteCount = 0L;
 
+    @Builder.Default
+    @OneToOne
+    @JoinColumn(name = "winner")
+    private PollOption winner = null;
+
     public void incrementVoteCount() {
         this.voteCount++;
     }
