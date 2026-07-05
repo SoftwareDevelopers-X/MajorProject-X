@@ -6,6 +6,7 @@ import com.twitter.events.TweetUpdatedEvent;
 import com.twitter.tweet.service.repository.elastic.TweetSearchRepository;
 import com.twitter.tweet.service.repository.TweetRepository;
 import com.twitter.tweet.service.client.AuthServiceClient;
+import com.twitter.tweet.service.enums.TweetStatus;
 import com.twitter.tweet.service.search.TweetDocument;
 import org.springframework.context.event.EventListener;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -64,7 +65,7 @@ public class ElasticConsumer {
     public void init() {
         log.info("ElasticConsumer bean initialized. Syncing PostgreSQL tweets to Elasticsearch...");
         try {
-            List<com.twitter.tweet.service.model.Tweet> tweets = tweetRepository.findAll();
+            List<com.twitter.tweet.service.model.Tweet> tweets = tweetRepository.findByStatus(TweetStatus.PUBLISHED);
             List<TweetDocument> docs = tweets.stream().map(t -> {
                 String username = "user";
                 try {

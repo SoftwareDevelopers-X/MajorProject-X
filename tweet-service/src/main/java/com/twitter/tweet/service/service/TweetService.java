@@ -10,6 +10,18 @@ import java.util.List;
 public interface TweetService {
     TweetResponse createTweet(TweetRequest request, Long userId);
 
+    TweetResponse saveDraft(TweetRequest request, Long userId);
+
+    List<TweetResponse> getDraftsByUser(Long userId);
+
+    TweetResponse getDraft(Long draftId, Long userId);
+
+    TweetResponse updateDraft(Long draftId, TweetRequest request, Long userId);
+
+    void deleteDraft(Long draftId, Long userId);
+
+    TweetResponse publishDraft(Long draftId, Long userId);
+
     TweetResponse getTweet(Long tweetId);
 
     TweetResponse updateTweet(Long tweetId, UpdateTweetRequest request, Long userId);

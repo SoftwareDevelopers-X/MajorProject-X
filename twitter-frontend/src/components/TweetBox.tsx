@@ -1,29 +1,39 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useAuthStore } from '../store/authStore';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { tweetService, mediaService } from '../services/api';
-import { Image, Film, Smile, MapPin, X, Loader2 } from 'lucide-react';
+import { FileText, Image, Film, Smile, MapPin, X, Loader2 } from 'lucide-react';
 import { useUser } from '../hooks/useUser';
+import { Tweet } from '../types';
 import toast from 'react-hot-toast';
 import EmojiPicker from './EmojiPicker';
 
 interface TweetBoxProps {
   placeholder?: string;
   onSuccess?: () => void;
+  draft?: Tweet | null;
+  mode?: 'compose' | 'draft';
 }
 
-const TweetBox: React.FC<TweetBoxProps> = ({ placeholder = "What's happening?!", onSuccess }) => {
+const TweetBox: React.FC<TweetBoxProps> = ({ placeholder = "What's happening?!", onSuccess, draft = null, mode = 'compose' }) => {
   const { user } = useAuthStore();
   const { data: profile } = useUser(user?.userId);
   const queryClient = useQueryClient();
-  const [content, setContent] = useState('');
+  const [content, setContent] = useState(draft?.content || '');
   const [isUploading, setIsUploading] = useState(false);
-  const [attachedMedia, setAttachedMedia] = useState<{ url: string; type: 'IMAGE' | 'VIDEO' | 'GIF' }[]>([]);
+  const [attachedMedia, setAttachedMedia] = useState<{ url: string; type: 'IMAGE' | 'VIDEO' | 'GIF' }[]>(
+    () => draft?.mediaUrls?.map((url) => ({ url, type: 'IMAGE' })) || []
+  );
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const gifInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    setContent(draft?.content || '');
+    setAttachedMedia(draft?.mediaUrls?.map((url) => ({ url, type: 'IMAGE' })) || []);
+  }, [draft?.tweetId, draft?.content, draft?.mediaUrls]);
 
   const createTweetMutation = useMutation({
     mutationFn: (data: any) => tweetService.createTweet(data),
@@ -40,6 +50,41 @@ const TweetBox: React.FC<TweetBoxProps> = ({ placeholder = "What's happening?!",
     onError: (err: any) => {
       console.error(err);
       toast.error('Failed to create post');
+    }
+  });
+
+  const saveDraftMutation = useMutation({
+    mutationFn: (data: any) => draft ? tweetService.updateDraft(draft.tweetId, data) : tweetService.saveDraft(data),
+    onSuccess: () => {
+      setContent('');
+      setAttachedMedia([]);
+      queryClient.invalidateQueries({ queryKey: ['drafts', user?.userId] });
+      toast.success(draft ? 'Draft updated' : 'Draft saved');
+      if (onSuccess) onSuccess();
+    },
+    onError: (err: any) => {
+      console.error(err);
+      toast.error('Failed to save draft');
+    }
+  });
+
+  const publishDraftMutation = useMutation({
+    mutationFn: async ({ draftId, data }: { draftId: number; data: any }) => {
+      await tweetService.updateDraft(draftId, data);
+      return tweetService.publishDraft(draftId);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['drafts', user?.userId] });
+      queryClient.invalidateQueries({ queryKey: ['tweets'] });
+      queryClient.invalidateQueries({ queryKey: ['feed-tweets', user?.userId] });
+      queryClient.invalidateQueries({ queryKey: ['user-posts', user?.userId] });
+      queryClient.invalidateQueries({ queryKey: ['trending-tweets'] });
+      toast.success('Draft posted');
+      if (onSuccess) onSuccess();
+    },
+    onError: (err: any) => {
+      console.error(err);
+      toast.error('Failed to publish draft');
     }
   });
 
@@ -93,14 +138,7 @@ const TweetBox: React.FC<TweetBoxProps> = ({ placeholder = "What's happening?!",
     setAttachedMedia(prev => prev.filter((_, i) => i !== index));
   };
 
-  const handleSubmit = () => {
-    if (!content.trim() && attachedMedia.length === 0) return;
-    if (!user) {
-      toast.error('You must be logged in to post');
-      return;
-    }
-
-    // Auto-parse hashtags (e.g. #React -> ['React'])
+  const buildPayload = () => {
     const hashtagRegex = /#(\w+)/g;
     const hashtags: string[] = [];
     let match;
@@ -108,7 +146,7 @@ const TweetBox: React.FC<TweetBoxProps> = ({ placeholder = "What's happening?!",
       hashtags.push(match[1]);
     }
 
-    const payload = {
+    return {
       content: content.trim(),
       mediaUrls: attachedMedia.map(m => ({
         mediaUrl: m.url,
@@ -116,11 +154,36 @@ const TweetBox: React.FC<TweetBoxProps> = ({ placeholder = "What's happening?!",
       })),
       hashtags
     };
-
-    createTweetMutation.mutate(payload);
   };
 
-  const isPostDisabled = (!content.trim() && attachedMedia.length === 0) || isUploading || createTweetMutation.isPending;
+  const handleSubmit = () => {
+    if (!content.trim() && attachedMedia.length === 0) return;
+    if (!user) {
+      toast.error('You must be logged in to post');
+      return;
+    }
+
+    if (mode === 'draft' && draft) {
+      publishDraftMutation.mutate({ draftId: draft.tweetId, data: buildPayload() });
+      return;
+    }
+
+    createTweetMutation.mutate(buildPayload());
+  };
+
+  const handleSaveDraft = () => {
+    if (!content.trim() && attachedMedia.length === 0) return;
+    if (!user) {
+      toast.error('You must be logged in to save a draft');
+      return;
+    }
+
+    saveDraftMutation.mutate(buildPayload());
+  };
+
+  const isBusy = createTweetMutation.isPending || saveDraftMutation.isPending || publishDraftMutation.isPending;
+  const isEmpty = !content.trim() && attachedMedia.length === 0;
+  const isPostDisabled = isEmpty || isUploading || isBusy;
 
   return (
     <div className="flex gap-3 px-4 py-3 border-b border-twitter-dark-4 text-left">
@@ -241,11 +304,20 @@ const TweetBox: React.FC<TweetBoxProps> = ({ placeholder = "What's happening?!",
               </span>
             )}
             <button
+              type="button"
+              onClick={handleSaveDraft}
+              disabled={isEmpty || isUploading || isBusy}
+              className="px-4 py-2 border border-twitter-dark-4 hover:bg-white/10 disabled:opacity-50 disabled:hover:bg-transparent text-white font-bold rounded-full text-[15px] transition-all duration-200 active:scale-95 disabled:active:scale-100 flex items-center gap-1.5"
+            >
+              {saveDraftMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
+              <span className="hidden sm:inline">{draft ? 'Update draft' : 'Save draft'}</span>
+            </button>
+            <button
               onClick={handleSubmit}
               disabled={isPostDisabled}
               className="px-5 py-2 bg-twitter-blue hover:bg-twitter-blue-hover disabled:bg-twitter-blue/50 text-white font-bold rounded-full text-[15px] transition-all duration-200 active:scale-95 disabled:active:scale-100 flex items-center gap-1.5"
             >
-              {createTweetMutation.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
+              {(createTweetMutation.isPending || publishDraftMutation.isPending) && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>Post</span>
             </button>
           </div>

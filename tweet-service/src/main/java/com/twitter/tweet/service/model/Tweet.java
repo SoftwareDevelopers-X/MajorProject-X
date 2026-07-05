@@ -3,6 +3,8 @@ package com.twitter.tweet.service.model;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+import com.twitter.tweet.service.enums.TweetStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -42,6 +44,14 @@ public class Tweet {
     @CreationTimestamp
     private LocalDateTime createdAt;
 
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
+
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TweetStatus status = TweetStatus.PUBLISHED;
+
     @Builder.Default
     @OneToMany(mappedBy = "tweet", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private List<TweetMedia> mediaList = new ArrayList<>();
@@ -49,4 +59,11 @@ public class Tweet {
     @Builder.Default
     @OneToMany(mappedBy = "tweet", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TweetHashtag> tweetHashtags = new ArrayList<>();
+
+    @PrePersist
+    public void prePersist() {
+        if (status == null) {
+            status = TweetStatus.PUBLISHED;
+        }
+    }
 }

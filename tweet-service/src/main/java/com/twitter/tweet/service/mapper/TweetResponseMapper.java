@@ -3,7 +3,6 @@ package com.twitter.tweet.service.mapper;
 import com.twitter.tweet.service.dto.response.TweetResponse;
 import com.twitter.tweet.service.model.Tweet;
 import com.twitter.tweet.service.model.TweetMedia;
-import com.twitter.tweet.service.search.TweetDocument;
 
 public class TweetResponseMapper {
 
@@ -17,6 +16,8 @@ public class TweetResponseMapper {
                 .retweetCount(tweet.getRetweetCount())
                 .viewCount(tweet.getViewCount())
                 .createdAt(tweet.getCreatedAt())
+                .updatedAt(tweet.getUpdatedAt())
+                .status(tweet.getStatus())
                 .mediaUrls( tweet.getMediaList()
                         .stream()
                         .map(TweetMedia::getMediaUrl)

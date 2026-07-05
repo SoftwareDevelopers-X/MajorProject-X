@@ -10,6 +10,7 @@ import com.twitter.tweet.service.dto.request.UpdateTweetRequest;
 import com.twitter.tweet.service.dto.response.HashtagResponse;
 import com.twitter.tweet.service.dto.response.TweetResponse;
 import com.twitter.tweet.service.dto.response.UserResponse;
+import com.twitter.tweet.service.enums.TweetStatus;
 import com.twitter.tweet.service.events.producer.TweetProducer;
 import com.twitter.tweet.service.exceptions.customExceptions.TweetNotFoundException;
 import com.twitter.tweet.service.exceptions.customExceptions.UnauthorizedTweetAccessException;
@@ -34,9 +35,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.*;
 
 @Slf4j
@@ -62,50 +63,13 @@ public class TweetServiceImpl implements TweetService {
         Tweet tweet = Tweet.builder()
                 .userId(userId)
                 .content(request.getContent())
+                .status(TweetStatus.PUBLISHED)
                 .build();
 
         Tweet savedTweet = tweetRepository.save(tweet);
 
-        if (request.getHashtags() != null && !request.getHashtags().isEmpty()) {
-            for (String hashtagName : request.getHashtags()) {
-                String normalizedName = hashtagName.toLowerCase().trim();
-                Hashtag hashtag;
-                try {
-                    hashtag = hashtagRepository.findByName(normalizedName)
-                            .orElseGet(() ->
-                                    hashtagRepository.save(
-                                            Hashtag.builder()
-                                                    .name(normalizedName)
-                                                    .build()
-                                    )
-                            );
-                } catch (DataIntegrityViolationException ex) {
-                    log.error("Exception occurred in createTweet method {}", ex.getMessage());
-                    hashtag = hashtagRepository.findByName(normalizedName).orElseThrow();
-                }
-
-                TweetHashtag tweetHashtag = TweetHashtag.builder()
-                        .tweet(savedTweet)
-                        .hashtag(hashtag)
-                        .build();
-
-                tweetHashtagRepository.save(tweetHashtag);
-                savedTweet.getTweetHashtags().add(tweetHashtag);
-            }
-        }
-
-        if (request.getMediaUrls() != null) {
-            for (MediaRequest mediaRequest : request.getMediaUrls()) {
-                TweetMedia media = TweetMedia.builder()
-                        .mediaUrl(mediaRequest.getMediaUrl())
-                        .mediaType(mediaRequest.getMediaType())
-                        .tweet(savedTweet)
-                        .build();
-
-                tweetMediaRepository.save(media);
-                savedTweet.getMediaList().add(media);
-            }
-        }
+        attachHashtags(savedTweet, request.getHashtags());
+        attachMedia(savedTweet, request.getMediaUrls());
 
         UserResponse user = authServiceClient.getUserById(userId);
 
@@ -117,17 +81,22 @@ public class TweetServiceImpl implements TweetService {
                     .toList();
         }
 
-        TweetCreatedEvent event = this.getTweetCreatedEvent(savedTweet, request,username,eventMediaUrls);
+        List<String> eventHashtags = savedTweet.getTweetHashtags()
+                .stream()
+                .map(th -> th.getHashtag().getName())
+                .toList();
+
+        TweetCreatedEvent event = this.getTweetCreatedEvent(savedTweet, eventHashtags,username,eventMediaUrls);
         tweetProducer.publishTweetCreatedEvent(event);
         return TweetResponseMapper.mapToResponse(savedTweet);
     }
 
-    private TweetCreatedEvent getTweetCreatedEvent(Tweet savedTweet, TweetRequest request, String username,List<String> eventMediaUrls){
+    private TweetCreatedEvent getTweetCreatedEvent(Tweet savedTweet, List<String> hashtags, String username,List<String> eventMediaUrls){
         TweetCreatedEvent event = TweetCreatedEvent.builder()
                 .tweetId(savedTweet.getTweetId())
                 .userId(savedTweet.getUserId())
                 .content(savedTweet.getContent())
-                .hashtags(request.getHashtags())
+                .hashtags(hashtags)
                 .likeCount(savedTweet.getLikeCount())
                 .replyCount(savedTweet.getReplyCount())
                 .retweetCount(savedTweet.getRetweetCount())
@@ -139,10 +108,143 @@ public class TweetServiceImpl implements TweetService {
         return event;
     }
 
+    @Override
+    @Transactional
+    public TweetResponse saveDraft(TweetRequest request, Long userId) {
+        log.info("Saving draft for user {}", userId);
+        Tweet draft = Tweet.builder()
+                .userId(userId)
+                .content(request.getContent())
+                .status(TweetStatus.DRAFT)
+                .build();
+
+        Tweet savedDraft = tweetRepository.save(draft);
+        attachHashtags(savedDraft, request.getHashtags());
+        attachMedia(savedDraft, request.getMediaUrls());
+        return TweetResponseMapper.mapToResponse(savedDraft);
+    }
+
+    @Override
+    public List<TweetResponse> getDraftsByUser(Long userId) {
+        log.info("Fetching drafts for user {}", userId);
+        return tweetRepository.findByUserIdAndStatusOrderByUpdatedAtDesc(userId, TweetStatus.DRAFT)
+                .stream()
+                .map(TweetResponseMapper::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public TweetResponse getDraft(Long draftId, Long userId) {
+        return TweetResponseMapper.mapToResponse(getOwnedDraftOrThrow(draftId, userId));
+    }
+
+    @Override
+    @Transactional
+    public TweetResponse updateDraft(Long draftId, TweetRequest request, Long userId) {
+        log.info("Updating draft {} by user {}", draftId, userId);
+        Tweet draft = getOwnedDraftOrThrow(draftId, userId);
+        draft.setContent(request.getContent());
+        draft.getTweetHashtags().clear();
+        draft.getMediaList().clear();
+        Tweet savedDraft = tweetRepository.save(draft);
+        attachHashtags(savedDraft, request.getHashtags());
+        attachMedia(savedDraft, request.getMediaUrls());
+        return TweetResponseMapper.mapToResponse(savedDraft);
+    }
+
+    @Override
+    @Transactional
+    public void deleteDraft(Long draftId, Long userId) {
+        log.info("Deleting draft {} by user {}", draftId, userId);
+        Tweet draft = getOwnedDraftOrThrow(draftId, userId);
+        tweetRepository.delete(draft);
+    }
+
+    @Override
+    @Transactional
+    public TweetResponse publishDraft(Long draftId, Long userId) {
+        log.info("Publishing draft {} by user {}", draftId, userId);
+        Tweet draft = getOwnedDraftOrThrow(draftId, userId);
+        draft.setStatus(TweetStatus.PUBLISHED);
+        draft.setCreatedAt(LocalDateTime.now());
+        Tweet publishedTweet = tweetRepository.save(draft);
+
+        UserResponse user = authServiceClient.getUserById(userId);
+        String username = user.getUsername();
+        List<String> mediaUrls = publishedTweet.getMediaList()
+                .stream()
+                .map(TweetMedia::getMediaUrl)
+                .toList();
+        List<String> hashtags = publishedTweet.getTweetHashtags()
+                .stream()
+                .map(th -> th.getHashtag().getName())
+                .toList();
+
+        TweetCreatedEvent event = this.getTweetCreatedEvent(publishedTweet, hashtags, username, mediaUrls);
+        tweetProducer.publishTweetCreatedEvent(event);
+        return TweetResponseMapper.mapToResponse(publishedTweet);
+    }
+
+    private void attachHashtags(Tweet tweet, List<String> hashtags) {
+        if (hashtags == null || hashtags.isEmpty()) {
+            return;
+        }
+
+        for (String hashtagName : hashtags) {
+            String normalizedName = hashtagName.toLowerCase().trim();
+            if (normalizedName.isBlank()) {
+                continue;
+            }
+
+            Hashtag hashtag;
+            try {
+                hashtag = hashtagRepository.findByName(normalizedName)
+                        .orElseGet(() ->
+                                hashtagRepository.save(
+                                        Hashtag.builder()
+                                                .name(normalizedName)
+                                                .build()
+                                )
+                        );
+            } catch (DataIntegrityViolationException ex) {
+                log.error("Exception occurred while attaching hashtag {}", ex.getMessage());
+                hashtag = hashtagRepository.findByName(normalizedName).orElseThrow();
+            }
+
+            TweetHashtag tweetHashtag = TweetHashtag.builder()
+                    .tweet(tweet)
+                    .hashtag(hashtag)
+                    .build();
+
+            tweetHashtagRepository.save(tweetHashtag);
+            tweet.getTweetHashtags().add(tweetHashtag);
+        }
+    }
+
+    private void attachMedia(Tweet tweet, List<MediaRequest> mediaRequests) {
+        if (mediaRequests == null) {
+            return;
+        }
+
+        for (MediaRequest mediaRequest : mediaRequests) {
+            TweetMedia media = TweetMedia.builder()
+                    .mediaUrl(mediaRequest.getMediaUrl())
+                    .mediaType(mediaRequest.getMediaType())
+                    .tweet(tweet)
+                    .build();
+
+            tweetMediaRepository.save(media);
+            tweet.getMediaList().add(media);
+        }
+    }
+
 
     @Override
     public TweetResponse getTweet(Long tweetId) {
         Tweet tweet = this.getTweetOrThrow(tweetId);
+        if (tweet.getStatus() != TweetStatus.PUBLISHED) {
+            throw new TweetNotFoundException("Tweet not found");
+        }
         return TweetResponseMapper.mapToResponse(tweet);
     }
 
@@ -152,6 +254,9 @@ public class TweetServiceImpl implements TweetService {
     public TweetResponse updateTweet(Long tweetId, UpdateTweetRequest request, Long userId) {
         log.info("Updating tweet {} by user {}", tweetId, userId);
         Tweet tweet = getTweetOrThrow(tweetId);
+        if (tweet.getStatus() != TweetStatus.PUBLISHED) {
+            throw new TweetNotFoundException("Tweet not found");
+        }
         if (!tweet.getUserId().equals(userId)) {
             throw new UnauthorizedTweetAccessException("You are not allowed to update this tweet");
         }
@@ -178,6 +283,9 @@ public class TweetServiceImpl implements TweetService {
     public void deleteTweet(Long tweetId, Long userId, String role) {
         log.info("Deleting tweet {} by user {}", tweetId, userId);
         Tweet tweet = this.getTweetOrThrow(tweetId);
+        if (tweet.getStatus() != TweetStatus.PUBLISHED) {
+            throw new TweetNotFoundException("Tweet not found");
+        }
         if (!tweet.getUserId().equals(userId) && !"ADMIN".equalsIgnoreCase(role)) {
             throw new UnauthorizedTweetAccessException("You are not allowed to delete this tweet");
         }
@@ -193,7 +301,7 @@ public class TweetServiceImpl implements TweetService {
     @Override
     public List<TweetResponse> getUserTweets(Long userId) {
         log.info("Fetching tweets of user {}", userId);
-        return tweetRepository.findByUserIdOrderByCreatedAtDesc(userId)
+        return tweetRepository.findByUserIdAndStatusOrderByCreatedAtDesc(userId, TweetStatus.PUBLISHED)
                 .stream()
                 .map(TweetResponseMapper::mapToResponse)
                 .toList();
@@ -203,7 +311,7 @@ public class TweetServiceImpl implements TweetService {
     public List<TweetResponse> getTweetsByHashtag(String hashtagName) {
         log.info("Fetching tweets for hashtag {}", hashtagName);
         hashtagName = hashtagName.toLowerCase().trim();
-        List<TweetHashtag> tweetHashtags = tweetHashtagRepository.findByHashtag_Name(hashtagName);
+        List<TweetHashtag> tweetHashtags = tweetHashtagRepository.findByHashtag_NameAndTweet_Status(hashtagName, TweetStatus.PUBLISHED);
         return tweetHashtags.stream()
                 .map(TweetHashtag::getTweet)
                 .map(TweetResponseMapper::mapToResponse)
@@ -219,10 +327,21 @@ public class TweetServiceImpl implements TweetService {
         return optionalTweet.get();
     }
 
+    private Tweet getOwnedDraftOrThrow(Long draftId, Long userId) {
+        Tweet draft = getTweetOrThrow(draftId);
+        if (draft.getStatus() != TweetStatus.DRAFT) {
+            throw new TweetNotFoundException("Draft not found");
+        }
+        if (!draft.getUserId().equals(userId)) {
+            throw new UnauthorizedTweetAccessException("You are not allowed to access this draft");
+        }
+        return draft;
+    }
+
     @Override
     public Page<TweetResponse> getAllTweets(int page, int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
-        return tweetRepository.findAll(pageable).map(TweetResponseMapper::mapToResponse);
+        return tweetRepository.findByStatus(TweetStatus.PUBLISHED, pageable).map(TweetResponseMapper::mapToResponse);
     }
 
 
@@ -275,13 +394,14 @@ public class TweetServiceImpl implements TweetService {
                 .retweetCount(document.getRetweetCount())
                 .viewCount(document.getViewCount())
                 .createdAt(document.getCreatedAt())
+                .status(TweetStatus.PUBLISHED)
                 .build();
     }
 
     @Override
     public List<TweetResponse> getTweetsByUserIds(List<Long> userIds) {
         log.info("Fetching tweets for user IDs {}", userIds);
-        return tweetRepository.findByUserIdInOrderByCreatedAtDesc(userIds)
+        return tweetRepository.findByUserIdInAndStatusOrderByCreatedAtDesc(userIds, TweetStatus.PUBLISHED)
                 .stream()
                 .map(TweetResponseMapper::mapToResponse)
                 .toList();

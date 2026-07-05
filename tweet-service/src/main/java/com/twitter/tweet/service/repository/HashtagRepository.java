@@ -11,6 +11,12 @@ public interface HashtagRepository extends JpaRepository<Hashtag, Long> {
 
     Optional<Hashtag> findByName(String name);
 
-    @org.springframework.data.jpa.repository.Query("SELECT h.name, COUNT(th) FROM Hashtag h JOIN h.tweetHashtags th GROUP BY h.name ORDER BY COUNT(th) DESC")
+    @org.springframework.data.jpa.repository.Query("""
+            SELECT h.name, COUNT(th)
+            FROM Hashtag h JOIN h.tweetHashtags th
+            WHERE th.tweet.status = com.twitter.tweet.service.enums.TweetStatus.PUBLISHED
+            GROUP BY h.name
+            ORDER BY COUNT(th) DESC
+            """)
     java.util.List<Object[]> findTrendingHashtags(org.springframework.data.domain.Pageable pageable);
 }

@@ -213,6 +213,36 @@ export const tweetService = {
     return res.data;
   },
 
+  saveDraft: async (data: TweetRequest) => {
+    const res = await api.post<Tweet>('/api/tweets/drafts', data);
+    return res.data;
+  },
+
+  getDrafts: async () => {
+    const res = await api.get<Tweet[]>('/api/tweets/drafts');
+    return res.data;
+  },
+
+  getDraft: async (draftId: number) => {
+    const res = await api.get<Tweet>(`/api/tweets/drafts/${draftId}`);
+    return res.data;
+  },
+
+  updateDraft: async (draftId: number, data: TweetRequest) => {
+    const res = await api.put<Tweet>(`/api/tweets/drafts/${draftId}`, data);
+    return res.data;
+  },
+
+  deleteDraft: async (draftId: number) => {
+    const res = await api.delete<string>(`/api/tweets/drafts/${draftId}`);
+    return res.data;
+  },
+
+  publishDraft: async (draftId: number) => {
+    const res = await api.post<Tweet>(`/api/tweets/drafts/${draftId}/publish`);
+    return res.data;
+  },
+
   getTweet: async (tweetId: number) => {
     const res = await api.get<Tweet>(`/api/tweets/${tweetId}`);
     return res.data;

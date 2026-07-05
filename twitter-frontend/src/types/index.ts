@@ -51,6 +51,8 @@ export interface Tweet {
   retweetCount: number;
   viewCount: number;
   createdAt: string; // ISO string
+  updatedAt?: string;
+  status?: 'PUBLISHED' | 'DRAFT';
 }
 
 // --- SOCIAL SERVICE TYPES ---

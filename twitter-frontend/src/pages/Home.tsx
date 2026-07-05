@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { tweetService, socialService } from '../services/api';
 import { useAuthStore } from '../store/authStore';
 import TweetBox from '../components/TweetBox';
 import TweetCard from '../components/TweetCard';
-import { Loader2, AlertCircle } from 'lucide-react';
+import { Loader2, AlertCircle, FileText, Pencil, Trash2 } from 'lucide-react';
 import { Tweet } from '../types';
+import { formatRelativeTime } from '../utils/date';
+import toast from 'react-hot-toast';
 
 const Home: React.FC = () => {
   const { user } = useAuthStore();
-  const [activeTab, setActiveTab] = useState<'for-you' | 'following'>('for-you');
+  const queryClient = useQueryClient();
+  const [activeTab, setActiveTab] = useState<'for-you' | 'following' | 'drafts'>('for-you');
+  const [selectedDraft, setSelectedDraft] = useState<Tweet | null>(null);
 
   // Query 1: For You (Global Tweets)
   const { 
@@ -34,8 +38,37 @@ const Home: React.FC = () => {
     enabled: !!user?.userId && activeTab === 'following',
   });
 
-  const handleTabChange = (tab: 'for-you' | 'following') => {
+  const {
+    data: drafts = [],
+    isLoading: isDraftsLoading,
+    isError: isDraftsError,
+    refetch: refetchDrafts
+  } = useQuery({
+    queryKey: ['drafts', user?.userId],
+    queryFn: () => tweetService.getDrafts(),
+    enabled: !!user?.userId && activeTab === 'drafts',
+  });
+
+  const deleteDraftMutation = useMutation({
+    mutationFn: (draftId: number) => tweetService.deleteDraft(draftId),
+    onSuccess: (_, draftId) => {
+      if (selectedDraft?.tweetId === draftId) {
+        setSelectedDraft(null);
+      }
+      queryClient.invalidateQueries({ queryKey: ['drafts', user?.userId] });
+      toast.success('Draft deleted');
+    },
+    onError: (err: any) => {
+      console.error(err);
+      toast.error('Failed to delete draft');
+    }
+  });
+
+  const handleTabChange = (tab: 'for-you' | 'following' | 'drafts') => {
     setActiveTab(tab);
+    if (tab !== 'drafts') {
+      setSelectedDraft(null);
+    }
   };
 
   const getTweetsToRender = (): Tweet[] => {
@@ -64,6 +97,111 @@ const Home: React.FC = () => {
   const isLoading = activeTab === 'for-you' ? isGlobalLoading : isFeedLoading;
   const isError = activeTab === 'for-you' ? isGlobalError : isFeedError;
   const tweets = getTweetsToRender();
+
+  const renderDrafts = () => {
+    if (isDraftsLoading) {
+      return (
+        <div className="flex justify-center items-center py-10 text-twitter-blue">
+          <Loader2 className="w-6 h-6 animate-spin" />
+        </div>
+      );
+    }
+
+    if (isDraftsError) {
+      return (
+        <div className="p-8 text-center text-twitter-gray-1 flex flex-col items-center gap-3">
+          <AlertCircle className="w-12 h-12 text-red-500/80" />
+          <p className="font-semibold text-white">Failed to load drafts</p>
+          <button
+            onClick={() => refetchDrafts()}
+            className="mt-2 bg-twitter-blue hover:bg-twitter-blue-hover text-white font-bold py-1.5 px-4 rounded-full text-xs"
+          >
+            Retry
+          </button>
+        </div>
+      );
+    }
+
+    if (selectedDraft) {
+      return (
+        <div>
+          <div className="px-4 py-3 border-b border-twitter-dark-4 flex items-center justify-between">
+            <div>
+              <p className="font-bold text-white">Edit draft</p>
+              <p className="text-xs text-twitter-gray-1">
+                Saved {formatRelativeTime(selectedDraft.updatedAt || selectedDraft.createdAt)} ago
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedDraft(null)}
+              className="px-4 py-1.5 border border-twitter-dark-4 hover:bg-white/10 rounded-full text-sm font-bold"
+            >
+              Back
+            </button>
+          </div>
+          <TweetBox
+            key={selectedDraft.tweetId}
+            draft={selectedDraft}
+            mode="draft"
+            placeholder="Keep working on your draft"
+            onSuccess={() => setSelectedDraft(null)}
+          />
+        </div>
+      );
+    }
+
+    if (drafts.length === 0) {
+      return (
+        <div className="p-12 text-center text-twitter-gray-1 flex flex-col items-center gap-3">
+          <FileText className="w-12 h-12 text-twitter-gray-2" />
+          <p className="font-bold text-lg text-white">No drafts yet</p>
+          <p className="text-sm">Start a post and use Save draft to keep it here.</p>
+        </div>
+      );
+    }
+
+    return drafts.map((draft) => (
+      <article key={draft.tweetId} className="p-4 border-b border-twitter-dark-4 hover:bg-white/[0.03] transition-colors">
+        <div className="flex items-start justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setSelectedDraft(draft)}
+            className="flex-grow text-left min-w-0"
+          >
+            <p className="text-white whitespace-pre-wrap break-words">
+              {draft.content || 'Media draft'}
+            </p>
+            {draft.mediaUrls?.length > 0 && (
+              <p className="text-sm text-twitter-gray-1 mt-2">{draft.mediaUrls.length} media attachment{draft.mediaUrls.length === 1 ? '' : 's'}</p>
+            )}
+            <p className="text-xs text-twitter-gray-1 mt-2">
+              Saved {formatRelativeTime(draft.updatedAt || draft.createdAt)} ago
+            </p>
+          </button>
+          <div className="flex items-center gap-1 flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => setSelectedDraft(draft)}
+              className="p-2 text-twitter-blue hover:bg-twitter-blue/10 rounded-full"
+              title="Edit draft"
+            >
+              <Pencil className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => deleteDraftMutation.mutate(draft.tweetId)}
+              disabled={deleteDraftMutation.isPending}
+              className="p-2 text-red-500 hover:bg-red-500/10 disabled:opacity-50 rounded-full"
+              title="Delete draft"
+            >
+              <Trash2 className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      </article>
+    ));
+  };
 
   return (
     <div className="flex flex-col h-full bg-black">
@@ -99,13 +237,24 @@ const Home: React.FC = () => {
                 <div className="absolute bottom-0 left-1/2 -translate-x-1/2.5 w-16 h-1 bg-twitter-blue rounded-full" />
               )}
             </button>
+            <button
+              onClick={() => handleTabChange('drafts')}
+              className="flex-grow py-3 text-center hover:bg-white/5 transition-colors duration-200 relative font-bold text-[15px]"
+            >
+              <span className={activeTab === 'drafts' ? 'text-white' : 'text-twitter-gray-1'}>
+                Drafts
+              </span>
+              {activeTab === 'drafts' && (
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-1 bg-twitter-blue rounded-full" />
+              )}
+            </button>
           </div>
         )}
       </div>
 
       {/* Tweets List or Loading state */}
       <div className="flex-grow divide-y divide-twitter-dark-4">
-        {isLoading ? (
+        {activeTab === 'drafts' ? renderDrafts() : isLoading ? (
           <div className="flex flex-col">
             {[1, 2, 3].map((n) => (
               <div key={n} className="p-4 border-b border-twitter-dark-4 animate-pulse flex gap-3 text-left">

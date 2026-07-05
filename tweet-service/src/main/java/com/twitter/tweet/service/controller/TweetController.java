@@ -26,6 +26,39 @@ public class TweetController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @PostMapping("/drafts")
+    public ResponseEntity<TweetResponse> saveDraft(@RequestBody TweetRequest request, @RequestHeader("X-User-Id") Long userId) {
+        TweetResponse response = this.tweetService.saveDraft(request, userId);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/drafts")
+    public ResponseEntity<List<TweetResponse>> getDrafts(@RequestHeader("X-User-Id") Long userId) {
+        return ResponseEntity.ok(this.tweetService.getDraftsByUser(userId));
+    }
+
+    @GetMapping("/drafts/{draftId}")
+    public ResponseEntity<TweetResponse> getDraft(@PathVariable Long draftId, @RequestHeader("X-User-Id") Long userId) {
+        return ResponseEntity.ok(this.tweetService.getDraft(draftId, userId));
+    }
+
+    @PutMapping("/drafts/{draftId}")
+    public ResponseEntity<TweetResponse> updateDraft(@PathVariable Long draftId, @RequestBody TweetRequest request,
+                                                     @RequestHeader("X-User-Id") Long userId) {
+        return ResponseEntity.ok(this.tweetService.updateDraft(draftId, request, userId));
+    }
+
+    @DeleteMapping("/drafts/{draftId}")
+    public ResponseEntity<String> deleteDraft(@PathVariable Long draftId, @RequestHeader("X-User-Id") Long userId) {
+        this.tweetService.deleteDraft(draftId, userId);
+        return ResponseEntity.ok("Draft deleted successfully");
+    }
+
+    @PostMapping("/drafts/{draftId}/publish")
+    public ResponseEntity<TweetResponse> publishDraft(@PathVariable Long draftId, @RequestHeader("X-User-Id") Long userId) {
+        return ResponseEntity.ok(this.tweetService.publishDraft(draftId, userId));
+    }
+
     @GetMapping("/{tweetId}")
     public ResponseEntity<TweetResponse> getTweet(@PathVariable Long tweetId) {
         return ResponseEntity.ok(this.tweetService.getTweet(tweetId));

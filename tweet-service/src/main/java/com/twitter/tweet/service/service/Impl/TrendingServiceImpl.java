@@ -1,6 +1,7 @@
 package com.twitter.tweet.service.service.Impl;
 
 import com.twitter.tweet.service.exceptions.customExceptions.InvalidTrendingWindowException;
+import com.twitter.tweet.service.enums.TweetStatus;
 import com.twitter.tweet.service.model.Tweet;
 import com.twitter.tweet.service.repository.TweetRepository;
 import com.twitter.tweet.service.service.TrendingService;
@@ -29,7 +30,7 @@ public class TrendingServiceImpl implements TrendingService {
             default -> throw new InvalidTrendingWindowException(
                     "Window must be 6h, 24h or 48h");
         };
-        List<Tweet> tweets = tweetRepository.findByCreatedAtAfter(fromTime);
+        List<Tweet> tweets = tweetRepository.findByCreatedAtAfterAndStatus(fromTime, TweetStatus.PUBLISHED);
         PriorityQueue<Tweet> minHeap = new PriorityQueue<>(
                 Comparator.comparingDouble(this::calculateTrendingScore)
         );
